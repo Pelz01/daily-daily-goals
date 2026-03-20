@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Goals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;700;800&family=Syne:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0a0a0f; --surface: #161b22; --border: #30363d;
+      --text: #f0f0f5; --text-dim: #8b949e; --accent: #58a6ff;
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      background: 
+        radial-gradient(ellipse at top, #1a1a2e 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, #161b22 0%, transparent 50%),
+        var(--bg);
+    }
+    .container { max-width: 600px; width: 100%; text-align: center; }
+    h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--text-dim); margin-bottom: 2rem; }
+    
+    .quote-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1.5rem; padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .quote-card::before {
+      content: '"'; position: absolute; top: 1rem; left: 2rem;
+      font-size: 5rem; font-family: 'Syne', serif;
+      color: var(--accent); opacity: 0.3;
+    }
+    .quote-text {
+      font-size: 1.5rem; font-weight: 500; line-height: 1.4;
+      position: relative; z-index: 1;
+    }
+    .quote-author {
+      margin-top: 1.5rem; color: var(--text-dim); font-size: 0.9rem;
+    }
+    
+    button {
+      padding: 1rem 2rem; border-radius: 0.5rem;
+      border: none; background: var(--accent); color: #000;
+      font-weight: 600; cursor: pointer; font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Goals</h1>
+    <p class="subtitle">Set and track daily goals</p>
+    
+    <div class="quote-card">
+      <div class="quote-text" id="quote"></div>
+      <div class="quote-author" id="author"></div>
+    </div>
+    
+    <button onclick="newQuote()">Next Quote</button>
+  </div>
+  <script>
+    const quotes = [{"text":"The best time to start was yesterday. The next best time is now.","author":"Unknown"},{"text":"Done is better than perfect.","author":"Sheryl Sandberg"},{"text":"Build in public. Ship fast. Iterate.","author":"The Creator Economy"},{"text":"Your network is your net worth.","author":"Unknown"},{"text":"The only way to do great work is to love what you do.","author":"Steve Jobs"},{"text":"Start before you're ready.","author":"Unknown"},{"text":"Content is king, but distribution is queen.","author":"John M. Mack"},{"text":"First, solve the problem. Then, write the code.","author":"John Johnson"}];
+    let used = [];
+    
+    function newQuote() {
+      if (used.length >= quotes.length) used = [];
+      const available = quotes.filter((_, i) => !used.includes(i));
+      const idx = Math.floor(Math.random() * available.length);
+      const quote = available[idx];
+      
+      used.push(quotes.indexOf(quote));
+      
+      document.getElementById('quote').textContent = quote.text;
+      document.getElementById('author').textContent = '— ' + quote.author;
+    }
+    
+    newQuote();
+  </script>
+</body>
+</html>
